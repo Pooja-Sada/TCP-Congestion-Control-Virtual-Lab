@@ -1,4 +1,5 @@
-const $=id=>document.getElementById(id);
+(() => {
+const $=id=>document.getElementById('anim-'+id);
 const state={running:false,loopActive:false,cwnd:1,threshold:8,rtt:0,losses:0,phase:'Ready',points:[],packetNo:1,pendingLossRemaining:0,lossMode:'duplicate',activeAnimations:new Set(),timerWaits:new Set(),runToken:0,pendingLossIds:[]};
 const graph=$('cwndGraph'),ctx=graph.getContext('2d');
 const BASE_PACKET_MS=3600;
@@ -13,7 +14,7 @@ function addBlock(label,type,track,duration=BASE_PACKET_MS){const el=document.cr
 async function moveBlock(label,type='data',track='dataTrack',duration=BASE_PACKET_MS){const b=addBlock(label,type,track,duration);await wait(duration);b.animation.cancel();state.activeAnimations.delete(b.animation);b.el.remove()}
 async function showEventBlock(label,type='event-block',duration=2600){const el=document.createElement('div');el.className=`packet ${type}`;el.textContent=label;$('dataTrack').appendChild(el);const a=el.animate([{left:'38%',opacity:0,transform:'scale(.85)'},{left:'38%',opacity:1,transform:'scale(1)',offset:.15},{left:'38%',opacity:1,transform:'scale(1)',offset:.8},{left:'38%',opacity:0,transform:'scale(1)'}],{duration:duration,fill:'forwards'});state.activeAnimations.add(a);a.playbackRate=Number($('speed').value)||1;if(!state.running)a.pause();await wait(duration);a.cancel();state.activeAnimations.delete(a);el.remove()}
 async function sendDataAndAck(id,isLost=false){await moveBlock(isLost?`P${id} · LOST`:`P${id}`,isLost?'lost':'data','dataTrack');if(!isLost)await moveBlock(`ACK ${id}`,'ack','ackTrack',BASE_PACKET_MS*.82)}
-async function transmitNormalRound(token){if(token!==state.runToken||!state.running)return;state.rtt++;const count=Math.max(1,Math.ceil(state.cwnd)),round=[];message(`RTT ${state.rtt}: sending ${count} packet(s), one by one.`);
+  async function transmitNormalRound(token){if(token!==state.runToken||!state.running)return;state.rtt++;const count=Math.max(1,Math.ceil(state.cwnd)),round=[];message(`RTT ${state.rtt}: sending ${count} packet(s), one by one.`);
 // Phase 1: launch data packets one by one. Each packet stays visible until its
 // own animation really finishes; ACKs are not created during this phase.
 const inFlight=[];
@@ -63,7 +64,7 @@ async function handleLoss(id,token){state.losses++;const mode=$('lossMode').valu
 async function runLoop(token){if(token!==state.runToken)return;state.loopActive=true;while(state.running&&token===state.runToken)await transmitNormalRound(token);if(token===state.runToken)state.loopActive=false}
 function start(){if(state.running)return;state.running=true;const token=state.runToken;document.body.classList.remove('paused');state.activeAnimations.forEach(a=>a.play());$('startBtn').textContent='▶ Start';$('phaseBadge').textContent='RUNNING';message('Simulation running.');runLoop(token)}
 function pause(){if(!state.running)return;state.running=false;document.body.classList.add('paused');state.activeAnimations.forEach(a=>a.pause());$('startBtn').textContent='▶ Resume';$('phaseBadge').textContent='PAUSED';message('Paused in place. Press Resume to continue.')}
-function scheduleSpecificLoss(){
+  function scheduleSpecificLoss(){
   const raw=$('lossPacketIds').value.trim();
   if(!raw){message('Enter packet numbers first, for example 50, 55.');return}
   if(!state.running){message('Press Start before scheduling packet loss.');return}
@@ -86,3 +87,4 @@ $('startBtn').addEventListener('click',start);$('pauseBtn').addEventListener('cl
 });
 $('lossPacketIds').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();scheduleSpecificLoss()}});
 $('initialThreshold').addEventListener('input',e=>{$('thresholdOut').textContent=`${e.target.value} MSS`;if(!state.running)reset()});$('speed').addEventListener('input',e=>{$('speedOut').textContent=`${e.target.value}×`;const s=Number(e.target.value)||1;state.activeAnimations.forEach(a=>{if(a.playState!=='finished')a.playbackRate=s})});$('rto').addEventListener('input',e=>{$('rtoOut').textContent=`${e.target.value} s`});$('lossCount').addEventListener('input',e=>{const n=Number(e.target.value);$('lossCountOut').textContent=`${n} packet${n===1?'':'s'}`});window.addEventListener('resize',drawGraph);$('thresholdOut').textContent=`${$('initialThreshold').value} MSS`;$('speedOut').textContent=`${$('speed').value}×`;$('rtoOut').textContent=`${$('rto').value} s`;$('lossCountOut').textContent=`${$('lossCount').value} packet(s)`;reset();
+})();
