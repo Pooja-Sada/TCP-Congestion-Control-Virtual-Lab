@@ -1,112 +1,75 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+/* =========================================================
+   TCP CONGESTION CONTROL ANIMATION
+   All styles are scoped to #animation
+   ========================================================= */
 
-* {
+#animation {
   box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #081426;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 22px 50px;
   color: #eaf2ff;
   font-family: Manrope, Arial, sans-serif;
 }
 
-.lab {
-  max-width: 1180px;
-  margin: auto;
-  padding: 28px 22px 50px;
+#animation *,
+#animation *::before,
+#animation *::after {
+  box-sizing: border-box;
 }
 
-.topbar,
-.heading-row,
-.network-head {
+/* ---------- Heading ---------- */
+
+#animation .heading-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
+  margin-bottom: 18px;
 }
 
-.topbar {
-  border-bottom: 1px solid #223750;
-  padding-bottom: 20px;
-  margin-bottom: 28px;
-}
-
-.eyebrow {
+#animation .eyebrow {
   font-size: 10px;
   letter-spacing: 2px;
   color: #70b8ff;
   font-weight: 800;
-  margin-bottom: 7px;
+  margin: 0 0 7px;
 }
 
-.topbar h1 {
-  font-size: 25px;
-  line-height: 1.2;
-  margin: 0;
-  letter-spacing: -0.6px;
-}
-
-.tabs {
-  display: flex;
-  gap: 7px;
-  flex-wrap: wrap;
-}
-
-.tabs a {
-  text-decoration: none;
-  color: #91a4bb;
-  border: 1px solid #2a405b;
-  padding: 8px 11px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  transition: 0.2s;
-}
-
-.tabs a:hover {
-  color: #edf5ff;
-  border-color: #55a9ff;
-}
-
-.tabs a.active {
-  color: #061426;
-  background: linear-gradient(110deg, #55a9ff, #62e0e0);
-  border-color: transparent;
-}
-
-.heading-row {
-  margin-bottom: 18px;
-}
-
-.heading-row h2 {
+#animation .heading-row h2 {
   margin: 0;
   font-size: 24px;
+  line-height: 1.2;
   letter-spacing: -0.8px;
 }
 
-.muted,
-.hint {
+#animation .muted {
   color: #91a4bb;
   font-size: 13px;
   line-height: 1.7;
+  margin: 8px 0 0;
 }
 
-.badge {
+#animation .badge {
   font-size: 11px;
-  font-family: 'DM Mono', monospace;
+  font-family: "DM Mono", monospace;
   color: #62e0e0;
   letter-spacing: 1px;
+  white-space: nowrap;
 }
 
-.stats {
+/* ---------- Statistics ---------- */
+
+#animation .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
   margin-bottom: 18px;
 }
 
-.card {
+#animation .stats article {
+  padding: 15px;
   background: linear-gradient(
     145deg,
     rgba(19, 36, 58, 0.96),
@@ -116,402 +79,569 @@ body {
   border-radius: 16px;
 }
 
-.stat {
-  padding: 15px;
-}
-
-.stat small {
+#animation .stats small {
   display: block;
   color: #91a4bb;
-  font-family: 'DM Mono', monospace;
+  font-family: "DM Mono", monospace;
   font-size: 9px;
   letter-spacing: 0.8px;
   margin-bottom: 7px;
 }
 
-.stat strong {
+#animation .stats strong {
   display: block;
   color: #edf5ff;
-  font-family: 'DM Mono', monospace;
+  font-family: "DM Mono", monospace;
   font-size: 21px;
 }
 
-.network {
+/* ---------- Cards ---------- */
+
+#animation .card {
+  background: linear-gradient(
+    145deg,
+    rgba(19, 36, 58, 0.96),
+    rgba(13, 27, 44, 0.96)
+  );
+  border: 1px solid #24364d;
+  border-radius: 16px;
+}
+
+/* ---------- Network ---------- */
+
+#animation .network-card {
   padding: 20px;
-  margin-bottom: 18px;
 }
 
-.network-head {
-  margin-bottom: 12px;
-}
-
-.network-head strong {
-  font-size: 14px;
-}
-
-.network-head span {
-  color: #55d6a0;
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-}
-
-.network-flow {
+#animation .network-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 42px 0 35px;
+  gap: 18px;
+  margin-bottom: 12px;
 }
 
-.node {
+#animation .network-head h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #edf5ff;
+}
+
+#animation .network-head small {
+  color: #91a4bb;
+  font-size: 10px;
+}
+
+#animation .network-head span {
+  color: #55d6a0;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+}
+
+/* ---------- Sender / Receiver / Network ---------- */
+
+#animation .network {
+  position: relative;
+  display: grid;
+  grid-template-columns: 100px 1fr 100px;
+  align-items: center;
+  gap: 18px;
+  min-height: 245px;
+  padding: 25px 10px;
+  border: 1px solid #223750;
+  border-radius: 14px;
+  background: #0b1a2a;
+  overflow: hidden;
+}
+
+#animation .endpoint {
   text-align: center;
-  min-width: 70px;
+  min-width: 80px;
+  z-index: 2;
 }
 
-.node-icon {
-  width: 52px;
-  height: 52px;
+#animation .device-icon {
+  width: 55px;
+  height: 55px;
   margin: 0 auto 9px;
   border-radius: 14px;
   display: grid;
   place-items: center;
-  font-size: 23px;
+  font-size: 24px;
   color: #62e0e0;
   background: #193653;
   border: 1px solid #315779;
 }
 
-.node b,
-.node small {
+#animation .endpoint b {
   display: block;
+  font-size: 12px;
+  color: #edf5ff;
 }
 
-.node b {
-  font-size: 10px;
-}
-
-.node small {
+#animation .endpoint small {
+  display: block;
+  margin-top: 4px;
   font-size: 9px;
   color: #91a4bb;
-  margin-top: 4px;
 }
 
-.router .node-icon {
-  color: #ffd166;
-}
+/* ---------- Packet lane ---------- */
 
-.flow-line {
-  height: 2px;
-  background: #31516e;
-  flex: 1;
+#animation .lane {
   position: relative;
-  min-width: 28px;
+  min-width: 0;
+  padding: 30px 0;
 }
 
-.flow-line::after {
-  content: '';
+#animation .lane-label {
+  color: #70b8ff;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.6px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+#animation .ack-label {
+  margin-top: 28px;
+  margin-bottom: 8px;
+  color: #62e0e0;
+}
+
+#animation .track {
+  position: relative;
+  height: 34px;
+  border-top: 2px solid #31516e;
+  border-bottom: 1px solid #1d344b;
+  background: rgba(24, 52, 78, 0.35);
+  overflow: visible;
+}
+
+#animation .ack-track {
+  border-top: 2px solid #31516e;
+  border-bottom: 1px solid #1d344b;
+}
+
+/* ---------- Router ---------- */
+
+#animation .router {
   position: absolute;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #62e0e0;
-  top: -2px;
-  left: 0;
-  animation: packetMove 1.7s linear infinite;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 70px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  background: #102b43;
+  border: 1px solid #41617d;
+  border-radius: 12px;
+  z-index: 3;
+  pointer-events: none;
 }
 
-.flow-line:nth-child(4)::after {
-  animation-delay: 0.6s;
+#animation .router span {
+  display: block;
+  color: #ffd166;
+  font-size: 25px;
+  line-height: 1;
 }
 
-.flow-line:nth-child(6)::after {
-  animation-delay: 1.2s;
+#animation .router small {
+  color: #91a4bb;
+  font-size: 7px;
+  font-family: "DM Mono", monospace;
+  margin-top: 3px;
 }
 
-@keyframes packetMove {
+/* ---------- Packets created by JS ---------- */
+
+#animation .packet,
+#animation .data-packet {
+  position: absolute;
+  width: 30px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  background: #398ce6;
+  border: 1px solid #70b8ff;
+  color: #fff;
+  font-family: "DM Mono", monospace;
+  font-size: 8px;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(85, 169, 255, 0.35);
+  z-index: 5;
+}
+
+#animation .ack {
+  background: #55d6a0;
+  border-color: #8df0c5;
+  color: #062117;
+}
+
+#animation .duplicate {
+  background: #ffd166;
+  border-color: #ffe39a;
+  color: #392b00;
+}
+
+#animation .retransmit {
+  background: #b36cff;
+  border-color: #d1a4ff;
+  color: #fff;
+}
+
+#animation .loss {
+  background: #d95368;
+  border-color: #ff8b9d;
+  color: #fff;
+  animation: animLossPulse 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes animLossPulse {
   from {
-    left: 0;
-    opacity: 0;
-  }
-
-  20% {
-    opacity: 1;
+    transform: scale(1);
+    opacity: 0.75;
   }
 
   to {
-    left: 100%;
-    opacity: 0;
+    transform: scale(1.15);
+    opacity: 1;
   }
 }
 
-.packet-label {
-  position: absolute;
-  top: 9px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: 'DM Mono', monospace;
-  font-size: 8px;
-  color: #708ba7;
-  white-space: nowrap;
-}
+/* ---------- Event message ---------- */
 
-.controls {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 18px;
-}
-
-.panel {
-  padding: 20px;
-}
-
-.panel h3 {
-  margin: 0 0 15px;
-  font-size: 16px;
-  letter-spacing: -0.3px;
-}
-
-.panel p {
-  color: #91a4bb;
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.control-row {
-  margin-top: 17px;
-}
-
-.control-row label {
+#animation .event-message {
+  margin-top: 14px;
+  min-height: 42px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  padding: 10px 14px;
+  border-left: 3px solid #55a9ff;
+  border-radius: 8px;
+  background: #0d2034;
   color: #bdcce0;
-  font-size: 10px;
-  margin-bottom: 7px;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
-.control-row output {
+/* ---------- Legend ---------- */
+
+#animation .block-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 15px;
+  color: #91a4bb;
+  font-size: 10px;
+}
+
+#animation .block-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#animation .key {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  border-radius: 3px;
+  background: #398ce6;
+}
+
+#animation .key.ack {
+  background: #55d6a0;
+}
+
+#animation .key.duplicate {
+  background: #ffd166;
+}
+
+#animation .key.retransmit {
+  background: #b36cff;
+}
+
+#animation .key.loss {
+  background: #d95368;
+}
+
+/* ---------- Lower section ---------- */
+
+#animation .lower-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+/* ---------- Graph ---------- */
+
+#animation .graph-card {
+  padding: 20px;
+  min-width: 0;
+}
+
+#animation #anim-cwndGraph {
+  width: 100% !important;
+  height: 270px !important;
+  display: block;
+  margin-top: 10px;
+}
+
+#animation .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 10px;
+  color: #91a4bb;
+  font-size: 10px;
+}
+
+#animation .legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#animation .dot {
+  width: 9px;
+  height: 9px;
+  display: inline-block;
+  border-radius: 50%;
+}
+
+#animation .dot.blue {
+  background: #55a9ff;
+}
+
+#animation .dot.orange {
+  background: #ffd166;
+}
+
+#animation .dot.red {
+  background: #d95368;
+}
+
+/* ---------- Controls ---------- */
+
+#animation .controls {
+  padding: 20px;
+  min-width: 0;
+}
+
+#animation .controls h3 {
+  margin: 0 0 18px;
+  font-size: 16px;
+  color: #edf5ff;
+}
+
+#animation .controls label {
+  display: block;
+  margin-top: 17px;
+  color: #bdcce0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+#animation .controls output {
+  float: right;
   color: #62e0e0;
-  font-family: 'DM Mono', monospace;
+  font-family: "DM Mono", monospace;
   font-size: 10px;
 }
 
-input[type='range'] {
+#animation .controls input[type="range"] {
+  display: block;
   width: 100%;
+  margin-top: 9px;
   accent-color: #55a9ff;
   cursor: pointer;
 }
 
-select {
+#animation .controls input[type="text"] {
   width: 100%;
+  margin-top: 8px;
+  padding: 10px;
   background: #0b1a2a;
   color: #edf5ff;
   border: 1px solid #30465f;
   border-radius: 8px;
+  font-size: 11px;
+  outline: none;
+}
+
+#animation .controls input[type="text"]:focus {
+  border-color: #55a9ff;
+}
+
+#animation .controls select {
+  width: 100%;
+  margin-top: 8px;
   padding: 10px;
+  background: #0b1a2a;
+  color: #edf5ff;
+  border: 1px solid #30465f;
+  border-radius: 8px;
   font-size: 10px;
   font-family: Manrope, Arial, sans-serif;
 }
 
-.button-row {
+#animation .field-note {
+  display: block;
+  margin-top: 5px;
+  color: #708ba7;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+/* ---------- Buttons ---------- */
+
+#animation .button-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
-  margin-top: 18px;
+  margin-top: 20px;
 }
 
-button {
+#animation button {
   font-family: Manrope, Arial, sans-serif;
-}
-
-.btn {
-  border: 0;
   border-radius: 9px;
-  padding: 11px 12px;
-  font-size: 11px;
+  padding: 10px 12px;
+  font-size: 10px;
   font-weight: 800;
   cursor: pointer;
   transition: 0.2s;
+  border: 1px solid #34465d;
+  background: #1b3049;
+  color: #dbeaff;
 }
 
-.btn:hover {
+#animation button:hover {
   transform: translateY(-1px);
   filter: brightness(1.08);
 }
 
-.primary {
+#animation button.primary {
   background: linear-gradient(110deg, #398ce6, #58c5e7);
   color: #061426;
+  border-color: transparent;
 }
 
-.secondary {
-  background: #1b3049;
-  color: #dbeaff;
-  border: 1px solid #2a4563;
-}
-
-.danger {
+#animation button.danger {
   background: #4a2635;
   color: #ff9cac;
-  border: 1px solid #7b3a4c;
+  border-color: #7b3a4c;
 }
 
-.reset {
-  background: transparent;
-  border: 1px solid #34465d;
-  color: #aebed0;
+#animation .full {
+  width: 100%;
+  margin-top: 9px;
 }
 
-.graph-wrap {
-  height: 290px;
-  margin-top: 12px;
-}
-
-.graph-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-}
-
-.graph-title strong {
-  font-size: 14px;
-}
-
-.graph-title span {
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
+#animation .hint {
+  margin: 12px 0 0;
   color: #91a4bb;
+  font-size: 10px;
+  line-height: 1.6;
 }
 
-.log {
-  max-height: 250px;
+/* ---------- Event log ---------- */
+
+#animation .log-card {
+  margin-top: 18px;
+  padding: 20px;
+}
+
+#animation .log-card h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+#animation #anim-eventLog {
+  margin: 0;
+  padding-left: 25px;
+  max-height: 220px;
   overflow-y: auto;
-  margin-top: 12px;
 }
 
-.log-entry {
-  padding: 10px 12px;
+#animation #anim-eventLog li {
+  padding: 8px 5px;
   border-bottom: 1px solid #1f334a;
   color: #a8bbd0;
   font-size: 10px;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
-.log-entry strong {
-  color: #62e0e0;
-  font-family: 'DM Mono', monospace;
-}
-
-.phase-card {
-  padding: 16px;
-  margin-top: 12px;
-  border-radius: 12px;
-  background: #10243a;
-  border: 1px solid #2b4058;
-  transition: 0.2s;
-}
-
-.phase-card:hover {
-  border-color: #55a9ff;
-  transform: translateY(-1px);
-}
-
-.phase-card h4 {
-  margin: 0 0 7px;
-  color: #edf5ff;
-  font-size: 13px;
-}
-
-.phase-card p {
-  margin: 0;
-  color: #91a4bb;
-  font-size: 10px;
-  line-height: 1.6;
-}
+/* ---------- Responsive ---------- */
 
 @media (max-width: 900px) {
-  .stats {
+  #animation .stats {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .controls {
+  #animation .lower-grid {
     grid-template-columns: 1fr;
   }
 
-  .topbar {
-    align-items: flex-start;
-    flex-direction: column;
+  #animation .network {
+    grid-template-columns: 75px 1fr 75px;
+    gap: 10px;
   }
 }
 
 @media (max-width: 650px) {
-  .lab {
+  #animation {
     padding: 20px 16px 40px;
   }
 
-  .topbar h1 {
-    font-size: 21px;
-  }
-
-  .tabs {
-    width: 100%;
-  }
-
-  .tabs a {
-    font-size: 11px;
-    padding: 8px 9px;
-  }
-
-  .heading-row {
+  #animation .heading-row {
     align-items: flex-start;
     flex-direction: column;
   }
 
-  .heading-row h2 {
+  #animation .heading-row h2 {
     font-size: 21px;
   }
 
-  .stats {
+  #animation .stats {
     grid-template-columns: 1fr 1fr;
   }
 
-  .network-flow {
-    gap: 4px;
-    padding: 35px 0 30px;
+  #animation .network {
+    grid-template-columns: 60px 1fr 60px;
+    gap: 5px;
+    padding: 18px 5px;
   }
 
-  .node {
-    min-width: 50px;
-  }
-
-  .node-icon {
+  #animation .device-icon {
     width: 44px;
     height: 44px;
     font-size: 19px;
   }
 
-  .node b {
+  #animation .endpoint b {
     font-size: 9px;
   }
 
-  .node small {
+  #animation .endpoint small {
     font-size: 8px;
   }
 
-  .flow-line {
-    min-width: 15px;
+  #animation .router {
+    width: 55px;
+    height: 50px;
   }
 
-  .packet-label {
-    font-size: 6px;
-  }
-
-  .graph-wrap {
-    height: 245px;
-  }
-
-  .button-row {
+  #animation .button-row {
     grid-template-columns: 1fr;
+  }
+
+  #animation .block-key {
+    gap: 9px;
   }
 }
