@@ -509,3 +509,17 @@
 #animation .track {
   overflow: visible;
 }
+/* =========================================================
+   GRAPH FIX
+   ========================================================= */
+
+#animation .graph-card {
+  min-width: 0;
+}
+
+#animation .graph-card canvas {
+  display: block !important;
+  width: 100% !important;
+  height: 270px !important;
+  min-height: 270px;
+}
