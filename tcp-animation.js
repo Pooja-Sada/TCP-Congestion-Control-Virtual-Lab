@@ -1,4 +1,4 @@
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(`anim-${id}`);
 const state={running:false,loopActive:false,cwnd:1,threshold:8,rtt:0,losses:0,phase:'Ready',points:[],packetNo:1,pendingLossRemaining:0,lossMode:'duplicate',activeAnimations:new Set(),timerWaits:new Set(),runToken:0,pendingLossIds:[]};
 const graph=$('cwndGraph'),ctx=graph.getContext('2d');
 const BASE_PACKET_MS=3600;
