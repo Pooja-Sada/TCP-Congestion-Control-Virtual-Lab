@@ -1291,18 +1291,22 @@ $anim('lossCountOut').textContent =
 reset();
 
 
-setTimeout(() => {
-  drawGraph();
-}, 100);
 
 setTimeout(() => {
-  drawGraph();
-}, 500);
+  const testGraph = $anim('cwndGraph');
 
-window.addEventListener('hashchange', () => {
-  if (window.location.hash === '#animation') {
-    setTimeout(() => {
-      drawGraph();
-    }, 100);
+  if (testGraph) {
+    const testCtx = testGraph.getContext('2d');
+
+    testCtx.fillStyle = '#60a5fa';
+    testCtx.fillRect(20, 20, 200, 100);
+
+    testCtx.fillStyle = '#ffffff';
+    testCtx.font = '18px Arial';
+    testCtx.fillText(
+      'GRAPH TEST',
+      40,
+      75
+    );
   }
-});
+}, 500);
