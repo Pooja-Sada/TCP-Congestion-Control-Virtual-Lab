@@ -1289,3 +1289,20 @@ $anim('lossCountOut').textContent =
 // =========================================================
 
 reset();
+
+
+setTimeout(() => {
+  drawGraph();
+}, 100);
+
+setTimeout(() => {
+  drawGraph();
+}, 500);
+
+window.addEventListener('hashchange', () => {
+  if (window.location.hash === '#animation') {
+    setTimeout(() => {
+      drawGraph();
+    }, 100);
+  }
+});
