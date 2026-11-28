@@ -440,3 +440,86 @@
     grid-template-columns: 1fr;
   }
 }
+/* =========================================================
+   PACKET ANIMATION
+   ========================================================= */
+
+#animation .packet {
+  position: absolute;
+  top: -12px;
+  min-width: 48px;
+  padding: 5px 8px;
+  box-sizing: border-box;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  z-index: 5;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+}
+
+/* Normal data packet */
+#animation .packet.data {
+  background: #60a5fa;
+  color: #082f49;
+  border: 1px solid #93c5fd;
+}
+
+/* ACK packet */
+#animation .packet.ack {
+  background: #34d399;
+  color: #052e16;
+  border: 1px solid #6ee7b7;
+}
+
+/* Duplicate ACK */
+#animation .packet.duplicate {
+  background: #fbbf24;
+  color: #451a03;
+  border: 1px solid #fcd34d;
+}
+
+/* Retransmitted packet */
+#animation .packet.retransmit {
+  background: #c084fc;
+  color: #2e1065;
+  border: 1px solid #d8b4fe;
+}
+
+/* Lost packet */
+#animation .packet.lost {
+  background: #f87171;
+  color: #450a0a;
+  border: 1px solid #fca5a5;
+}
+
+/* Fast Retransmit / Timeout event */
+#animation .packet.event-block {
+  background: #f87171;
+  color: #450a0a;
+  border: 1px solid #fca5a5;
+  min-width: 120px;
+  top: -12px;
+}
+
+/* Keep packets inside their track */
+#animation .track {
+  overflow: visible;
+}
+/* =========================================================
+   GRAPH FIX
+   ========================================================= */
+
+#animation .graph-card {
+  min-width: 0;
+}
+
+#animation .graph-card canvas {
+  display: block !important;
+  width: 100% !important;
+  height: 270px !important;
+  min-height: 270px;
+}
